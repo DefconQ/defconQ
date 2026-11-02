@@ -2,11 +2,115 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://DefconQ.github.io/blog</id>
     <title>DefconQ Blog</title>
-    <updated>2026-09-22T00:00:00.000Z</updated>
+    <updated>2026-11-02T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://DefconQ.github.io/blog"/>
     <subtitle>DefconQ Blog</subtitle>
     <icon>https://DefconQ.github.io/img/favicon.ico</icon>
+    <entry>
+        <title type="html"><![CDATA[The Hidden Cost of a Good Idea - Where Quant Research Loses Time]]></title>
+        <id>https://DefconQ.github.io/blog/The Hidden Cost of a Good Idea - Where Quant Research Loses Time</id>
+        <link href="https://DefconQ.github.io/blog/The Hidden Cost of a Good Idea - Where Quant Research Loses Time"/>
+        <updated>2026-11-02T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[From Research to Live Markets · Part 1]]></summary>
+        <content type="html"><![CDATA[<p><em>From Research to Live Markets · Part 1</em></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="why-this-series">Why this series<a href="https://defconq.github.io/blog/The%20Hidden%20Cost%20of%20a%20Good%20Idea%20-%20Where%20Quant%20Research%20Loses%20Time#why-this-series" class="hash-link" aria-label="Direct link to Why this series" title="Direct link to Why this series" translate="no">​</a></h2>
+<p><strong>DefconQ</strong> has always been about making difficult technical ideas easier to understand and, more importantly, useful. Much of that conversation has centred on KDB/Q. With <strong>From Research to Live Markets</strong>, I want to widen the lens to the investment decisions those systems support.</p>
+<p>This recurring series will explore what happens between an interesting research question and a system that can act on the answer. We will look at market data, backtesting, real-time risk and the engineering choices that connect them. The aim is to give researchers and engineers a better understanding of each other’s problems, with examples they can question, reproduce and use.</p>
+<p>Financial engineering spans pricing, risk, numerical methods and much more. Here, I am particularly interested in the point where financial reasoning meets implementation. A model’s assumptions have to survive the data pipeline, the portfolio constraints and the trading environment.</p>
+<p>The right tools make that work easier. The right architecture makes it repeatable. Getting either wrong can consume expensive research time, produce misleading evidence or expose capital to decisions nobody intended to make.</p>
+<p>For the first article, let’s start with a deceptively simple question: <strong>where does the time actually go?</strong></p>
+<p><img decoding="async" loading="lazy" alt="The Hidden Cost of a Good Idea" src="https://defconq.github.io/assets/images/TheHiddenCostOfAGoodIdea-bdf38cf1d4b976b2e69fa25eaa2de316.png" width="1734" height="907" class="img_ev3q"></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-model-finished-the-research-did-not">The model finished. The research did not.<a href="https://defconq.github.io/blog/The%20Hidden%20Cost%20of%20a%20Good%20Idea%20-%20Where%20Quant%20Research%20Loses%20Time#the-model-finished-the-research-did-not" class="hash-link" aria-label="Direct link to The model finished. The research did not." title="Direct link to The model finished. The research did not." translate="no">​</a></h2>
+<p>Consider a familiar-looking research task.</p>
+<p>A researcher has an idea about short-term price behaviour. The initial calculation is straightforward. Getting the right history takes longer. Instrument identifiers need reconciling. Someone asks whether the timestamps represent exchange events or internal receipt. A suspicious interval sends the work back to the data team.</p>
+<p>Eventually, the backtest runs. Then another team has to reproduce it, implement the feature for live data and explain why its output differs from the research version.</p>
+<p>This is an illustrative workflow, not a claim about how every fund operates. But notice how little of it involves estimating the model.</p>
+<p>A profiler can tell us which function consumed CPU time. It cannot tell us how many afternoons disappeared while three people established what a column meant.</p>
+<p>Both costs belong in the research budget.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="good-ideas-have-an-economic-clock">Good ideas have an economic clock<a href="https://defconq.github.io/blog/The%20Hidden%20Cost%20of%20a%20Good%20Idea%20-%20Where%20Quant%20Research%20Loses%20Time#good-ideas-have-an-economic-clock" class="hash-link" aria-label="Direct link to Good ideas have an economic clock" title="Direct link to Good ideas have an economic clock" translate="no">​</a></h2>
+<p>There is a reason this matters beyond developer convenience.</p>
+<p>In <em>The Journal of Finance</em>, <a href="https://doi.org/10.1111/jofi.12365" target="_blank" rel="noopener noreferrer" class="">McLean and Pontiff (2016)</a> studied 97 published stock-return predictors. They reported portfolio returns that were <strong>26% lower out of sample and 58% lower after publication</strong>, relative to the original in-sample results. Their analysis distinguishes statistical concerns from the effects of investors learning about published predictors.</p>
+<p>Those numbers are not a depreciation schedule for your research backlog. The study does not tell us what one extra week of internal delay costs. It does establish that historical predictability cannot be treated as an indefinitely available asset.</p>
+<p>There is also a separate clock inside the trading strategy. <a href="https://doi.org/10.1111/jofi.12080" target="_blank" rel="noopener noreferrer" class="">Gârleanu and Pedersen (2013)</a>, also in <em>The Journal of Finance</em>, show how transaction costs and the persistence of predictive signals jointly affect optimal trading. In their framework, slower-decaying predictors receive more weight in the portfolio the investor aims towards.</p>
+<p>Project lead time and signal holding period are different problems. Together, they explain why an investment idea needs an engineering plan early: how long will it take to evaluate, and what will implementation require if it survives?</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="data-access-is-only-the-first-hurdle">Data access is only the first hurdle<a href="https://defconq.github.io/blog/The%20Hidden%20Cost%20of%20a%20Good%20Idea%20-%20Where%20Quant%20Research%20Loses%20Time#data-access-is-only-the-first-hurdle" class="hash-link" aria-label="Direct link to Data access is only the first hurdle" title="Direct link to Data access is only the first hurdle" translate="no">​</a></h2>
+<p>Having permission to query a dataset does not mean it is ready for research.</p>
+<p>Before trusting a result, we need to know what the observations represent, how identifiers behave through time and which information was available at the decision date. Corrections, missing periods and changes in methodology all need a policy.</p>
+<p>This is an old problem. <a href="https://doi.org/10.1016/S0304-4076(01)00072-0" target="_blank" rel="noopener noreferrer" class="">Croushore and Stark (2001)</a>, writing in the <em>Journal of Econometrics</em>, describe a dataset of historical macroeconomic vintages and demonstrate how revisions can affect forecasts. Their work makes a distinction that remains essential: today’s historical series can differ from the series available to someone making a decision in the past.</p>
+<p>For a research team, the practical consequence is repeated work. If vintage handling exists only inside individual notebooks, every new project has to rediscover the rules. Two researchers can produce different results while believing they used the same data.</p>
+<p>A useful data interface should therefore carry more than values. It should make the relevant time conventions and version history visible, with documented treatment of corrections and missing observations.</p>
+<p>That does not remove the need to investigate a new dataset. It prevents the fifth investigation from starting where the first one did.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="faster-experimentation-needs-a-better-memory">Faster experimentation needs a better memory<a href="https://defconq.github.io/blog/The%20Hidden%20Cost%20of%20a%20Good%20Idea%20-%20Where%20Quant%20Research%20Loses%20Time#faster-experimentation-needs-a-better-memory" class="hash-link" aria-label="Direct link to Faster experimentation needs a better memory" title="Direct link to Faster experimentation needs a better memory" translate="no">​</a></h2>
+<p>Once the data are usable, another temptation appears: run more experiments.</p>
+<p>That can be valuable. It also makes it easier to lose track of how much searching preceded the attractive result.</p>
+<p>In <em>The Review of Financial Studies</em>, <a href="https://doi.org/10.1093/rfs/hhv059" target="_blank" rel="noopener noreferrer" class="">Harvey, Liu and Zhu (2016)</a> examine the multiple-testing problem in the cross-section of expected returns. They argue that, given the extensive search for factors, conventional significance thresholds are inadequate. Their framework calls for a new factor to clear a t-statistic above 3.0.</p>
+<p>That is a result in a specific research setting, rather than a universal acceptance rule for every strategy. The engineering implication is nevertheless useful: an experiment platform should preserve the history of the search, including unsuccessful variants.</p>
+<p>Record which data snapshot, feature definition and sample produced each result. Keep the cost assumptions and the validation procedure alongside them. A promising chart detached from that history is difficult to evaluate and surprisingly easy to rediscover as a “new” idea.</p>
+<p>The objective is to make a well-supported decision sooner. Sometimes that decision should be to stop working on the idea. Cheap, credible rejection is a perfectly respectable research outcome.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-handoff-can-become-a-second-research-project">The handoff can become a second research project<a href="https://defconq.github.io/blog/The%20Hidden%20Cost%20of%20a%20Good%20Idea%20-%20Where%20Quant%20Research%20Loses%20Time#the-handoff-can-become-a-second-research-project" class="hash-link" aria-label="Direct link to The handoff can become a second research project" title="Direct link to The handoff can become a second research project" translate="no">​</a></h2>
+<p>A particularly expensive delay appears when production has to reinterpret the research.</p>
+<p>The notebook calculates a feature one way. The streaming system calculates it another. Historical data arrive in complete batches, while live observations can be late, duplicated or corrected. Defaults that seemed harmless during exploration now influence trading decisions.</p>
+<p>The resulting reconciliation is necessary. Reconstructing the intended behaviour from scratch is avoidable.</p>
+<p><a href="https://proceedings.neurips.cc/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf" target="_blank" rel="noopener noreferrer" class="">Sculley and colleagues (2015)</a>, in their NeurIPS paper <em>Hidden Technical Debt in Machine Learning Systems</em>, describe how data dependencies, feedback loops and interactions between components create maintenance costs beyond the model code itself. This is a systems paper, not an estimate of financial firms’ deployment costs. Its relevance is the location of the debt: much of it lives between components.</p>
+<p>My preference is to involve production engineering while the research assumptions are still taking shape. Agree on the feature’s meaning, its timing and its behaviour when inputs are incomplete. Give both implementations the same recorded events and compare their outputs.</p>
+<p>Research still needs room to explore. A team should be able to discard an unsuccessful experiment without first building a production service. But a promising experiment should carry enough of its assumptions with it that the next team can understand what it is being asked to build.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="a-faster-query-can-leave-the-real-bottleneck-untouched">A faster query can leave the real bottleneck untouched<a href="https://defconq.github.io/blog/The%20Hidden%20Cost%20of%20a%20Good%20Idea%20-%20Where%20Quant%20Research%20Loses%20Time#a-faster-query-can-leave-the-real-bottleneck-untouched" class="hash-link" aria-label="Direct link to A faster query can leave the real bottleneck untouched" title="Direct link to A faster query can leave the real bottleneck untouched" translate="no">​</a></h2>
+<p>Suppose a research cycle takes five working days: one day of computation and four days of preparation, waiting and reconciliation. Make the computation ten times faster and the cycle still takes 4.1 days.</p>
+<p>That is an <strong>18% reduction in elapsed time</strong>, despite a tenfold computational improvement. It is an illustrative calculation, but it captures why local benchmarks can disappoint at the workflow level.</p>
+<p>Queues deserve particular attention. <a href="https://doi.org/10.1287/opre.9.3.383" target="_blank" rel="noopener noreferrer" class="">Little’s 1961 paper in <em>Operations Research</em></a> establishes the relationship between the average number of items in a queuing system, its flow rate and average time in the system, under the stated conditions.</p>
+<p>For a stable research workflow, an illustrative average of 12 open questions and two completed decisions per week implies six weeks in the system. Use consistent boundaries and include rejected ideas among completed decisions. The relationship alone does not identify the cause of the delay.</p>
+<p>It does give us a useful question for planning: if we start more projects without increasing the rate at which we resolve them, what should we expect to happen to lead time?</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-cost-can-reach-beyond-the-research-budget">The cost can reach beyond the research budget<a href="https://defconq.github.io/blog/The%20Hidden%20Cost%20of%20a%20Good%20Idea%20-%20Where%20Quant%20Research%20Loses%20Time#the-cost-can-reach-beyond-the-research-budget" class="hash-link" aria-label="Direct link to The cost can reach beyond the research budget" title="Direct link to The cost can reach beyond the research budget" translate="no">​</a></h2>
+<p>At the extreme, weak implementation controls become a capital problem.</p>
+<p>The <a href="https://www.sec.gov/litigation/admin/2013/34-70694.pdf" target="_blank" rel="noopener noreferrer" class="">SEC’s findings on Knight Capital</a> describe an automated routing failure on 1 August 2012. While processing 212 customer orders, the defective system generated millions of orders and more than four million executions in approximately 45 minutes. Knight accumulated unintended positions and ultimately lost more than $460 million.</p>
+<p>The findings included inadequate deployment and testing controls. The SEC also described 97 automated messages before the market opened that identified an error but were not designed or treated as actionable system alerts.</p>
+<p>Knight is an extreme operational failure, not a typical consequence of a slow research process. Its relevance here is that code, deployment, monitoring and risk controls have to work together.</p>
+<p>A platform that accelerates deployment while leaving those responsibilities unclear can make an expensive mistake happen sooner. Necessary validation should be easier to perform and harder to bypass. Removing it is a different proposition entirely.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="where-the-tools-fit">Where the tools fit<a href="https://defconq.github.io/blog/The%20Hidden%20Cost%20of%20a%20Good%20Idea%20-%20Where%20Quant%20Research%20Loses%20Time#where-the-tools-fit" class="hash-link" aria-label="Direct link to Where the tools fit" title="Direct link to Where the tools fit" translate="no">​</a></h2>
+<p>If you have followed DefconQ for a while, you will know why I keep returning to q.</p>
+<p>Its array-oriented approach and time-series operations make it a natural place to express many financial-data problems. An <a href="https://code.kx.com/q/ref/aj/" target="_blank" rel="noopener noreferrer" class="">as-of join</a>, for example, gives a researcher a direct way to ask which eligible observation preceded a decision. The data model still has to establish what “eligible” means.</p>
+<p>The architectural attraction, for me, is reducing the distance between expressing an analytical idea and running it against substantial historical or live data. Every unnecessary export, conversion and reimplementation introduces another place to wait or disagree.</p>
+<p>That is also why I am following <a href="https://peachq.org/about" target="_blank" rel="noopener noreferrer" class="">PeachQ</a>, <a href="https://lv1.sh/" target="_blank" rel="noopener noreferrer" class="">L</a> and <a href="https://korze.io/" target="_blank" rel="noopener noreferrer" class="">Korze</a>. Their different approaches around q and the k family create useful questions about runtimes, storage and integration. Compatibility, maturity and operational suitability need checking against the actual workload.</p>
+<p>The interesting test is whether a tool helps a team carry a clear, inspectable calculation through the research process with fewer opportunities to change its meaning. A faster implementation has much more value when the surrounding architecture lets the team use it.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-i-would-measure-first">What I would measure first<a href="https://defconq.github.io/blog/The%20Hidden%20Cost%20of%20a%20Good%20Idea%20-%20Where%20Quant%20Research%20Loses%20Time#what-i-would-measure-first" class="hash-link" aria-label="Direct link to What I would measure first" title="Direct link to What I would measure first" translate="no">​</a></h2>
+<p>Before buying another platform or rewriting the stack, I would follow a few research questions from proposal to decision. Include the ones rejected along the way.</p>
+<p>For each, record time spent obtaining usable data, running analysis, validating results and preparing implementation. Separate hands-on work from time waiting for a dependency. Record when work returns to an earlier stage and why.</p>
+<p>Then ask a few more specific questions:</p>
+<ul>
+<li class="">How long does it take to answer a new question with an existing dataset?</li>
+<li class="">How often does another person reproduce the result without help from its author?</li>
+<li class="">How much reconciliation follows a handoff to production?</li>
+<li class="">Which recurring data or infrastructure problems force teams to repeat work?</li>
+<li class="">Can an unsuccessful idea be closed with enough evidence that someone else does not unknowingly repeat it?</li>
+</ul>
+<p>These are proposed operating measures, not industry benchmarks. Their purpose is to reveal where your own process loses time. A team struggling with query latency needs a different intervention from one waiting weeks for an agreed identifier mapping.</p>
+<p>The same applies to architecture. A shared data service is useful when it removes repeated integration work. It becomes another queue if every new question requires a bespoke ticket. Common libraries help when their behaviour is explicit and versioned. An undocumented dependency shared by everyone simply gives the confusion a larger audience.</p>
+<p>I would start with one recurring source of rework, establish its owner and fix it properly. The value should appear in the next researcher’s workflow, not just in a platform diagram.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-question-behind-the-benchmark">The question behind the benchmark<a href="https://defconq.github.io/blog/The%20Hidden%20Cost%20of%20a%20Good%20Idea%20-%20Where%20Quant%20Research%20Loses%20Time#the-question-behind-the-benchmark" class="hash-link" aria-label="Direct link to The question behind the benchmark" title="Direct link to The question behind the benchmark" translate="no">​</a></h2>
+<p>Quantitative finance rightly rewards good ideas. We should pay closer attention to the systems that determine how much effort it takes to evaluate them.</p>
+<p>The same dataset should not need rediscovering for every project. A promising result should reach the next team with its assumptions intact. An expensive simulation should be worth running before we spend time making it faster.</p>
+<p>That is the conversation I want <strong>From Research to Live Markets</strong> to develop.</p>
+<p>In the next article, we will examine a specific source of misplaced confidence: a backtest that knows more about the past than anyone could have known at the time.</p>
+<p>For now, I would be interested in your experience: <strong>where does your research process lose the most time, and what architectural change actually helped?</strong> An anonymised example is more useful than another perfect benchmark.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="research-cited">Research cited<a href="https://defconq.github.io/blog/The%20Hidden%20Cost%20of%20a%20Good%20Idea%20-%20Where%20Quant%20Research%20Loses%20Time#research-cited" class="hash-link" aria-label="Direct link to Research cited" title="Direct link to Research cited" translate="no">​</a></h3>
+<ol>
+<li class="">McLean, R. D., &amp; Pontiff, J. (2016). <a href="https://doi.org/10.1111/jofi.12365" target="_blank" rel="noopener noreferrer" class="">Does Academic Research Destroy Stock Return Predictability?</a> <em>The Journal of Finance</em>, 71(1), 5–32.</li>
+<li class="">Gârleanu, N., &amp; Pedersen, L. H. (2013). <a href="https://doi.org/10.1111/jofi.12080" target="_blank" rel="noopener noreferrer" class="">Dynamic Trading with Predictable Returns and Transaction Costs</a>. <em>The Journal of Finance</em>, 68(6), 2309–2340.</li>
+<li class="">Croushore, D., &amp; Stark, T. (2001). <a href="https://doi.org/10.1016/S0304-4076(01)00072-0" target="_blank" rel="noopener noreferrer" class="">A Real-Time Data Set for Macroeconomists</a>. <em>Journal of Econometrics</em>, 105(1), 111–130.</li>
+<li class="">Harvey, C. R., Liu, Y., &amp; Zhu, H. (2016). <a href="https://doi.org/10.1093/rfs/hhv059" target="_blank" rel="noopener noreferrer" class="">… and the Cross-Section of Expected Returns</a>. <em>The Review of Financial Studies</em>, 29(1), 5–68.</li>
+<li class="">Sculley, D., et al. (2015). <a href="https://proceedings.neurips.cc/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf" target="_blank" rel="noopener noreferrer" class="">Hidden Technical Debt in Machine Learning Systems</a>. <em>Advances in Neural Information Processing Systems</em>, 28. Conference paper.</li>
+<li class="">Little, J. D. C. (1961). <a href="https://doi.org/10.1287/opre.9.3.383" target="_blank" rel="noopener noreferrer" class="">A Proof for the Queuing Formula: L = λW</a>. <em>Operations Research</em>, 9(3), 383–387.</li>
+</ol>
+<p><strong>Operational case:</strong> U.S. Securities and Exchange Commission (2013). <a href="https://www.sec.gov/litigation/admin/2013/34-70694.pdf" target="_blank" rel="noopener noreferrer" class="">In the Matter of Knight Capital Americas LLC, Release No. 70694</a>.</p>]]></content>
+        <author>
+            <name>Alexander Unterrainer</name>
+            <uri>https://github.com/AUnterrainer</uri>
+        </author>
+        <category label="KDB/Q" term="KDB/Q"/>
+        <category label="Quant Finance" term="Quant Finance"/>
+        <category label="Quantitative Research" term="Quantitative Research"/>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Obituary of Kenneth Iverson - Celebrating His Life and Work]]></title>
         <id>https://DefconQ.github.io/blog/Obituary of Kenneth Iverson - Celebrating His Life and Work</id>
@@ -1213,37 +1317,5 @@ Just like last year, this blog post will recap the event and share some of the k
         <category label="K" term="K"/>
         <category label="Q" term="Q"/>
         <category label="Array Programming" term="Array Programming"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Brews and Qs Belfast Edition - KX and DefconQ Happy Hour!]]></title>
-        <id>https://DefconQ.github.io/blog/Brews and Qs Belfast Edition - KX and DefconQ Happy Hour!</id>
-        <link href="https://DefconQ.github.io/blog/Brews and Qs Belfast Edition - KX and DefconQ Happy Hour!"/>
-        <updated>2025-08-14T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[September is going to be a busy one. Just in time for DefconQ’s 2nd birthday,  we’re hosting not one, but two Happy Hours, on two different continents! I’m thrilled to announce the Brews & Qs: Belfast Edition 🍻, hosted by DefconQ and kindly sponsored by KX.]]></summary>
-        <content type="html"><![CDATA[<p>September is going to be a busy one. Just in time for <strong>DefconQ’s 2nd birthday</strong>,  we’re hosting <strong>not one, but two Happy Hours</strong>, on two different continents! I’m thrilled to announce the <strong>Brews &amp; Qs: Belfast Edition 🍻</strong>, hosted by <strong>DefconQ</strong> and kindly sponsored by <a href="https://kx.com/" target="_blank" rel="noopener noreferrer" class=""><strong>KX</strong></a>.</p>
-<p>Join us for a relaxed evening of conversation, community, and cocktails at the KX Happy Hour, a casual meetup for <strong>KDB/Q developers</strong> to network, swap stories, and share ideas. Whether you’re a seasoned veteran or just starting out, this is a great opportunity to connect with others who speak your language (literally).</p>
-<p>This session’s conversation starter: the <a href="https://kdb-x.kx.com/sign-in" target="_blank" rel="noopener noreferrer" class=""><strong>public preview of KDB-X Community Edition</strong></a>. We’ll chat about what’s new, how it might fit into your projects, and hear perspectives from fellow developers, all in an open, informal setting.</p>
-<p>No slides, no agenda, just great conversations, good company, and a chance to strengthen your KDB-X/Q network.</p>
-<p><img decoding="async" loading="lazy" alt="Brews and Qs Belfast Edition - KX and DefconQ Happy Hour" src="https://defconq.github.io/assets/images/DefconQ-Belfast-a887e167d091926564c6738d1cacb2c7.png" width="637" height="676" class="img_ev3q"></p>
-<p>📍 You’ll find the event details and sign-up link below.
-💬 If you can’t make the Happy Hour but still want to connect, drop me a message and I’ll do my best to arrange something.</p>
-<p><strong>When</strong>: Wednesday, 10th September, from 17:00</p>
-<p><strong>Where</strong>: <a href="https://maps.app.goo.gl/dMm8gVPAjcHpiDRW9" target="_blank" rel="noopener noreferrer" class="">Tetto Garden at the Bullitt Hotel, Belfast, Northern Ireland</a></p>
-<p><strong>Signup here</strong>: <a href="https://events.kx.com/brewsandqsbelfast" target="_blank" rel="noopener noreferrer" class="">Event Signup</a></p>
-<p><strong>Linkedin Event Page:</strong> <a href="https://www.linkedin.com/events/7361852603938275328/" target="_blank" rel="noopener noreferrer" class="">here</a></p>
-<p>Looking forward to seeing many of you there!</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="about-kx">About <a href="https://kx.com/" target="_blank" rel="noopener noreferrer" class="">KX</a><a href="https://defconq.github.io/blog/Brews%20and%20Qs%20Belfast%20Edition%20-%20KX%20and%20DefconQ%20Happy%20Hour!#about-kx" class="hash-link" aria-label="Direct link to about-kx" title="Direct link to about-kx" translate="no">​</a></h2>
-<p>Their mission is to accelerate data and AI-driven innovation with high performance analytics solutions, enabling their customers to transform into AI-first enterprises. <a href="https://kx.com/" target="_blank" rel="noopener noreferrer" class="">KX</a> is trusted by the world's top investment banks &amp; hedge funds, aerospace and defense, life and health sciences, semiconductor, telecommunications, and advanced manufacturing companies. KX technology enables the discovery of richer, actionable insights for faster, better informed decision making which drives competitive advantage and transformative growth for our customers. KX operates across North America, Europe, and Asia Pacific.</p>]]></content>
-        <author>
-            <name>Alexander Unterrainer</name>
-            <uri>https://github.com/AUnterrainer</uri>
-        </author>
-        <category label="kdb/q" term="kdb/q"/>
-        <category label="DefconQ" term="DefconQ"/>
-        <category label="Belfast" term="Belfast"/>
-        <category label="KX" term="KX"/>
-        <category label="Community Meetup" term="Community Meetup"/>
-        <category label="Happy Hour" term="Happy Hour"/>
-        <category label="KDB-X" term="KDB-X"/>
     </entry>
 </feed>
