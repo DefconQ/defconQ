@@ -1,1 +1,0 @@
-"use strict";(globalThis.webpackChunkmy_website||=[]).push([[6773],{61223(a){a.exports=JSON.parse('{"tag":{"label":"Panel","permalink":"/blog/tags/panel","allTagsPath":"/blog/tags","count":1,"unlisted":false},"listMetadata":{"permalink":"/blog/tags/panel","page":1,"postsPerPage":10,"totalPages":1,"totalCount":1,"blogDescription":"Blog","blogTitle":"Blog"}}')}}]);
