@@ -52,6 +52,12 @@ John Estrada is the CEO and founder of Korze, a Q engine and time-series databas
 
 ![John Estrada Korze](./john.jpg)
 
+[**Stephen Taylor**](https://www.linkedin.com/in/stephen-taylor-b5ba78/)
+
+Stephen Taylor was trained as an APL instructor by Ken Iverson, risked his life cycling in Toronto with Arthur Whitney, for some years edited Vector, the journal of the British APL Association, and as the KX Librarian built and edited the Q Reference. He is the founder and Warden of Iverson College and likes to travel by bicycle.
+
+![Stephen Taylor](./SJT.jpg)
+
 ## Three projects, one stage
 
 I’ve covered each of these projects on DefconQ. What I’m looking forward to now is hearing Ryan, Jacob and John in conversation with each other. We’ll talk about what brought them here, where they see the Q ecosystem going, and what they hope to build with the community around it.
