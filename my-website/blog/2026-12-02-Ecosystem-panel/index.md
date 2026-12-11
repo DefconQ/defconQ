@@ -106,17 +106,6 @@ That perspective is central to its support for DefconQ’s The Q landscape. As f
 | **Registration** | [Eventbrite DefconQ Q Ecosystem Panel](https://www.eventbrite.com/e/defconq-ecosystem-panel-tickets-2005528864822?aff=oddtdtcreator&_gl=1*rksx4c*_up*MQ..*_ga*MTI0MTg3NTE1OC4xNzk2MTQ3NDA5*_ga_TQVES5V6SH*czE3OTYxNDc0MDckbzEkZzAkdDE3OTYxNDc0MDckajYwJGwwJGgw) 					 |
 | **IMPORTANT**	   | Registration is mandatory to access the building. ID required |
 
-## The Panel Is Booked. Who’s Buying the Drinks?
-
-**Caspian One** is on board as our main sponsor, and we’re still looking for **drinks sponsor**. If you’d like to support DefconQ and the wider Q community, this is your chance to keep the conversation going after we put the microphones down.
-
-Your brand will be featured in the event promotion across the DefconQ network. On LinkedIn alone, I have **10,000 connections,** my posts have generated **400,000 impressions over the past 12 months,** and they average **15,000–20,000 impressions per post.**
-
-And here’s the best part: **As a drinks sponsor, you’ll get priority for a private meeting with a panellist of your choice.** Pick Ryan, Jacob or John, and I’ll coordinate the meeting directly, subject to their availability. If there’s a conversation you’ve been meaning to have with one of them, this is a good way to get it started.
-
-**Fancy putting your name behind the drinks?** Drop me a message on LinkedIn and let’s talk.
-
-
 ## And one more thing about DefconQ
 
 DefconQ started with me writing the KDB/Q articles I wished I’d had when I was learning the language. Since then, it’s grown into tutorials, courses, mentorship, and a community that will happily spend an evening arguing about a database.
