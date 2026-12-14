@@ -129,7 +129,7 @@ This aligns closely with BMLL's ambition to make institutional-grade market data
 | **When**         | Wednesday, 13 January 2027, 17:00–23:00	 |
 | **Where**        | Level39, Canary Wharf, London          	 |
 | **On the night** | A one-hour panel and audience Q&A, with time to meet the panellists and the wider Q community |
-| **Registration** | [Eventbrite DefconQ Q Ecosystem Panel](https://www.eventbrite.com/e/defconq-ecosystem-panel-tickets-2005528864822?aff=oddtdtcreator&_gl=1*rksx4c*_up*MQ..*_ga*MTI0MTg3NTE1OC4xNzk2MTQ3NDA5*_ga_TQVES5V6SH*czE3OTYxNDc0MDckbzEkZzAkdDE3OTYxNDc0MDckajYwJGwwJGgw) 					 |
+| **Registration** | [Eventbrite DefconQ Q Ecosystem Panel HERE](https://www.eventbrite.com/e/defconq-ecosystem-panel-tickets-2005528864822?aff=oddtdtcreator&_gl=1*rksx4c*_up*MQ..*_ga*MTI0MTg3NTE1OC4xNzk2MTQ3NDA5*_ga_TQVES5V6SH*czE3OTYxNDc0MDckbzEkZzAkdDE3OTYxNDc0MDckajYwJGwwJGgw) 					 |
 | **IMPORTANT**	   | Registration is mandatory to access the building. ID required |
 
 ## And one more thing about DefconQ
