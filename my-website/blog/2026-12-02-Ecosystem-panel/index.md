@@ -58,6 +58,16 @@ Stephen Taylor was trained as an APL instructor by Ken Iverson, risked his life 
 
 ![Stephen Taylor](./SJT.jpg)
 
+[**Dr Paul Alexander Bilokon**](https://bilokon.co.uk)
+
+Dr Paul Bilokon was Head Quant and Director for Markets Electronic Trading at Deutsche Bank. He now runs market making at MFT Energy and is the founder and CEO of Thalesians Ltd. For more than twenty years he has built electronic trading across FX, fixed income, credit, prime brokerage and energy, at Citigroup, Nomura, Lehman Brothers, Morgan Stanley and BNP Paribas.
+
+In the kdb+ community he is known for Machine Learning and Big Data with kdb+/q (Wiley, 2019), which he wrote with Jan Novotny, Aris Galiotos and Frédéric Délèze. He also develops xdb/m, an embeddable runtime compatible with kdb+/q. His other books include Machine Learning in Finance (Springer, 2020), written with Matthew Dixon and Igor Halperin.
+
+Since 2017 he has held a Visiting Professorship in Quantitative Finance in Imperial College London's Department of Mathematics, where he teaches machine learning and C++ for derivatives pricing and high-frequency trading systems. His MSc students have worked on real-time margining for crypto derivatives in kdb+/q and on benchmarking specialised databases for high-frequency data. Rebellion Research named him Quant of the Year 2023, jointly with Marcos López de Prado. He studied at Oxford (Christ Church) and holds two degrees from Imperial.
+
+![Dr Paul Alexander Bilokon](./paul.jpg)
+
 ## Three projects, one stage
 
 I’ve covered each of these projects on DefconQ. What I’m looking forward to now is hearing Ryan, Jacob and John in conversation with each other. We’ll talk about what brought them here, where they see the Q ecosystem going, and what they hope to build with the community around it.
@@ -95,6 +105,22 @@ Over the past year, Caspian One has challenged the volume-led approach of tradit
 Its Data & Analytics practice has deep roots in kdb+/q and real-time analytics. Work with major banks and hedge funds brings that expertise into contact with a much wider technology estate, giving Caspian One a practical view of how demand is changing beyond traditional time-series platforms.
 
 That perspective is central to its support for DefconQ’s The Q landscape. As financial institutions modernise, there is an opportunity for the Q community to influence what comes next. Caspian One wants to help practitioners understand where demand is emerging and how their specialist experience can open opportunities beyond the environments in which it was developed.
+
+## Raise a Glass to [BMLL](https://hubs.li/Q04HH2tn0) 
+
+### About BMLL
+
+BMLL provides harmonised and normalised historical Level 1-3 datasets across 150+ global venues, covering equities, ETFs, futures, options and prediction markets. By transforming fragmented exchange data into a consistent, analysis-ready format, BMLL enables individuals and institutions to access, analyse and backtest global markets through a single platform, without the need to build their own data infrastructure.
+
+Find out more about **BMLL** [here](https://hubs.li/Q04HH2tn0)
+
+![BMLL Logo](./BMLL.png)
+
+### BMLL and DefconQ
+
+BMLL is excited to sponsor DefconQ's first Q Ecosystem Panel because we share a common belief that access to high quality financial market data and the tools to work with it should not be limited to the world's largest trading firms. DefconQ plays an important role in bringing together the kdb+/q community, helping developers build their skills, share knowledge and explore new ways of working with financial data.
+
+This aligns closely with BMLL's ambition to make institutional-grade market data more accessible. We provide high-quality, harmonised historical market data that developers and quantitative researchers can use to build applications, test strategies and better understand how financial markets operate. We look forward to supporting the wider Q ecosystem, contributing to conversations that shape its future, and connecting with the developers and organisations driving innovation across financial markets.
 
 ## Join us in Canary Wharf
 
