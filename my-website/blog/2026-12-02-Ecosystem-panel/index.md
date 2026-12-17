@@ -14,7 +14,7 @@ I thought I’d get a bit of a break after writing about **L**. Then came **Peac
 
 So that’s what we’re doing.
 
-On **13 January 2027**, I’ll be joined by **Ryan Hamilton, Jacob Loveless, John Estrada, Stephen Taylor and Dr Paul Alexander Bilokon ** at **Level39 in Canary Wharf** for the first **DefconQ Q Ecosystem Panel**, with **Caspian One** as our main sponsor.
+On **13 January 2027**, I’ll be joined by **Ryan Hamilton, Jacob Loveless, John Estrada, Stephen Taylor and Dr Paul Alexander Bilokon** at **Level39 in Canary Wharf** for the first **DefconQ Q Ecosystem Panel**, with **Caspian One** as our main sponsor.
 
 ![DefconQ Ecosystem Panel](./DefconQEcosystem.png)
 
