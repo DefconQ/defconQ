@@ -6,13 +6,13 @@ hide_table_of_contents: true
 tags: [KDB/Q, xdb, APL, K, m, Q, Q Ecosystem]
 ---
 
-*Four array languages in one engine, a spreadsheet that speaks q, and a route from a q function to Verilog. Paul Bilkon’s xdb has a rather different idea of what belongs in a database.*
+*Four array languages in one engine, a spreadsheet that speaks q, and a route from a q function to Verilog. Paul Bilokon’s xdb has a rather different idea of what belongs in a database.*
 
 After covering [**L**](https://www.defconq.tech/blog/L%20Has%20Landed%20-%20A%20New%20Runtime%20for%20k%20and%20q%20Enters%20the%20Scene), [**PeachQ**](https://www.defconq.tech/blog/Another%20Peach%20Falls%20Into%20the%20Basket%20-%20PeachQ) and [**Korze**](https://www.defconq.tech/blog/Korze%20-%20Another%20Q%20Is%20Being%20Forged), I thought I had a decent idea of what the next entrant in the Q ecosystem might look like. I hadn’t pencilled in Conway’s Game of Life in APL, a live order-book pipeline and a proof assistant.
 
 Meet [**xdb**](https://xdb.eco), a new runtime for **q** and **k** by [**Paul Bilokon**](https://bilokon.co.uk). Somewhere in a bank, a q process is doing the hard work, a Python service is passing the results around, and a spreadsheet is making the final decision. 
 
-Paul Bilkon, a familiar name in quantitative finance, has a slightly different proposition. What if the spreadsheet could speak q? What if the same engine could speak APL? And while we’re at it, what if a q function could become a circuit?
+Paul Bilokon, a familiar name in quantitative finance, has a slightly different proposition. What if the spreadsheet could speak q? What if the same engine could speak APL? And while we’re at it, what if a q function could become a circuit?
 
 <!--truncate-->
 
