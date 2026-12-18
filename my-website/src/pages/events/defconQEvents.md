@@ -2,6 +2,10 @@
 hide_table_of_contents: false
 ---
 
+## 2027.01.13 DefconQ Q Ecosystem Panel 
+
+On 13 January 2027, I’ll be joined by Ryan Hamilton, Jacob Loveless, John Estrada, Stephen Taylor and Dr Paul Alexander Bilokon at Level39 in Canary Wharf for the first DefconQ Q Ecosystem Panel. You can sign up [here](https://www.defconq.tech/blog/The%20Q%20Ecosystem%20Is%20Getting%20Interesting)
+
 ## 2026.03.18 DefconQ x Squarepoint - Networking Event
 
 I am excited to share that **DefconQ x [Squarepoint](https://www.squarepoint-capital.com/)** are joining forces to invite all KDB/Q developers, engineers, and enthusiasts to a community get together and networking event in the heart of London. Read more about it and sign up for it [**here**](https://www.defconq.tech/blog/DefconQ%20x%20Squarepoint%20-%20Networking%20Event)
